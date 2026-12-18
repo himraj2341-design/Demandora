@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink: #101828;
+  --color-ink-2: #344054;
+  --color-muted: #667085;
+  --color-subtle: #98a2b3;
+  --color-line: #e7eaf0;
+  --color-line-strong: #d0d5dd;
+  --color-brand: #315cfd;
+  --color-brand-600: #2449e0;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dde7ff;
+  --color-teal: #13b8a6;
+  --color-teal-600: #0e9586;
+  --color-teal-50: #e7f8f6;
+  --color-night: #0b1220;
+
+  /* Type */
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-display-xl: clamp(2.5rem, 1.6rem + 3.9vw, 4.5rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-lg: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-display-md: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: -0.02em;
+
+  /* Shadows & radii */
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.04);
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -6px rgb(16 24 40 / 0.08);
+  --shadow-float: 0 2px 4px rgb(16 24 40 / 0.04), 0 24px 48px -12px rgb(16 24 40 / 0.16);
+  --radius-panel: 1.25rem;
+
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(19 184 166 / 0.45);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgb(19 184 166 / 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine background grid used behind a few compositions */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 24 40 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 24 40 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgb(16 24 40 / 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Hairline divider that fades at both ends — used to separate sections quietly */
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(16 24 40 / 0.1) 20%, rgb(16 24 40 / 0.1) 80%, transparent);
+}
+
+/* Section washes: each section gets its own restrained light treatment */
+@utility bg-wash-blue {
+  background:
+    radial-gradient(60% 50% at 85% 0%, rgb(49 92 253 / 0.07), transparent 70%),
+    linear-gradient(180deg, #eef4ff 0%, #f8fafc 42%);
+}
+
+@utility bg-wash-teal {
+  background:
+    radial-gradient(50% 45% at 10% 15%, rgb(19 184 166 / 0.07), transparent 70%),
+    #f8fafc;
+}
+
+@utility bg-wash-contact {
+  background:
+    radial-gradient(55% 60% at 100% 100%, rgb(49 92 253 / 0.08), transparent 70%),
+    radial-gradient(40% 40% at 0% 0%, rgb(19 184 166 / 0.05), transparent 70%),
+    #f8fafc;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@utility animate-dash {
+  animation: dash-flow 1.6s linear infinite;
+}
+
+/* CSS-only entrance for above-the-fold content: visible without waiting for hydration */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
